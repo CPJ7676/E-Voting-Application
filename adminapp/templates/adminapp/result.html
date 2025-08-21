@@ -1,0 +1,39 @@
+{% extends "adminapp/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Election Results: {{ result.election.title }}</h2>
+
+    {% if result.status == "Draw" %}
+        <div class="alert alert-warning">
+            <strong>Result:</strong> This election resulted in a <strong>DRAW</strong> as multiple candidates received the highest votes.
+        </div>
+    {% else %}
+        <div class="alert alert-success">
+            <strong>Winner:</strong> {{ result.winner.name }} ({{ result.winner.party }})
+        </div>
+    {% endif %}
+
+    <h3>Candidate Vote Breakdown</h3>
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Party</th>
+                <th>Votes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidate in result.election.candidates.all %}
+                <tr>
+                    <td>{{ candidate.name }}</td>
+                    <td>{{ candidate.party }}</td>
+                    <td>{{ candidate.total_votes }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "adminapp/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Calculate Results</h2>
+    <p>Are you sure you want to calculate results for the election: <strong>{{ election.title }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-warning">Calculate Results</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

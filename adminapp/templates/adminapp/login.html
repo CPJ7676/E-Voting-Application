@@ -1,0 +1,21 @@
+{% extends "adminapp/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mt-4">Admin & Voter Login</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+
+    <p>You are Voter & Not Register Then-><a href="{% url 'voter_register' %}">Register here</a>.</p>
+</div>
+{% endblock %}

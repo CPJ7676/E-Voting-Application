@@ -1,0 +1,45 @@
+{% extends "voterapp/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Election Results: {{ election.title }}</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <h4>Election Status: <strong>{{ status }}</strong></h4>
+
+    {% if status == "Draw" %}
+        <div class="alert alert-warning">This election ended in a DRAW.</div>
+    {% else %}
+        <div class="alert alert-success">
+            <strong>Winner:</strong> {{ winner.name }} ({{ winner.party }})
+        </div>
+    {% endif %}
+
+    <h3>Candidates and Votes</h3>
+    <table class="table">
+        <tr>
+            <th>Name</th>
+            <th>Party</th>
+            <th>Total Votes</th>
+        </tr>
+        {% for candidate in candidates %}
+            <tr>
+                <td>{{ candidate.name }}</td>
+                <td>{{ candidate.party }}</td>
+                <td>{{ candidate.total_votes }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" class="text-danger">No candidates available for this election.</td>
+            </tr>
+        {% endfor %}
+    </table>
+
+    <a href="{% url 'voter_dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+{% endblock %}

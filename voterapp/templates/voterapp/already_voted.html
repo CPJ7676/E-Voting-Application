@@ -1,0 +1,9 @@
+{% extends "voterapp/base.html" %}
+
+{% block content %}
+<h2>Voting for {{ election.title }}</h2>
+
+<p>You have already voted in this election. You cannot vote again.</p>
+
+<a href="{% url 'voter_dashboard' %}">Back to Dashboard</a>
+{% endblock %}

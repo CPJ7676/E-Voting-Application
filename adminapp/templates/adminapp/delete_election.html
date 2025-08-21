@@ -1,0 +1,14 @@
+{% extends "adminapp/base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mt-4 text-danger">Delete Election</h2>
+    <p>Are you sure you want to delete "{{ election.title }}"?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
